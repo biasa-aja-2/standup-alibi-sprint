@@ -24,6 +24,8 @@ MAX_CHARS = 180
 def acceptable(text):
     if not text or text != text.strip():
         return False
+    if "\n" in text or "\r" in text:
+        return False
     if len(text) > MAX_CHARS:
         return False
     return all(c.isprintable() for c in text)
